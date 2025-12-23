@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+    /* Base Colors */
+    --color-primary-50: #eef2ff;
+    --color-primary-100: #e0e7ff;
+    --color-primary-500: #6366f1;
+    --color-primary-600: #4f46e5;
+    --color-primary-700: #4338ca;
+
+    /* AWS Brand Colors */
+    --color-aws-orange: #FF9900;
+    --color-aws-squid: #232F3E;
+    --color-aws-blue: #527FFF;
+
+    /* Dark Theme */
+    --color-aws-dark: #0F1117;
+    --color-aws-card: #161B22;
+    --color-aws-border: #30363D;
+    --color-neon-blue: #00F0FF;
+
+    /* Pastel Light Theme - Fun & Aesthetic */
+    --color-pastel-bg: #FFF5F7;
+    /* Soft pink-white */
+    --color-pastel-lavender: #E6E6FA;
+    --color-pastel-mint: #B5EAD7;
+    --color-pastel-peach: #FFD4B2;
+    --color-pastel-sky: #C9E4F5;
+    --color-pastel-rose: #FFB6C1;
+    --color-pastel-purple: #D8BFD8;
+    --color-pastel-yellow: #FFF9C4;
+}
+
+@layer base {
+
+    /* Dark Theme (Default) */
+    body {
+        @apply bg-[var(--color-aws-dark)] text-slate-100 antialiased selection:bg-aws-orange selection:text-black transition-colors duration-300;
+    }
+
+    /* Pastel Light Theme - Soft gradient background */
+    .light body {
+        @apply bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 text-slate-800 selection:bg-pink-300 selection:text-slate-900;
+    }
+}
+
+@layer utilities {
+
+    /* Dark Theme Utilities */
+    .glass {
+        @apply backdrop-blur-xl bg-slate-900/70 border border-slate-700/50 transition-all duration-300;
+    }
+
+    .glow-text {
+        text-shadow: 0 0 10px rgba(255, 153, 0, 0.5);
+    }
+
+    .glow-box {
+        box-shadow: 0 0 20px rgba(82, 127, 255, 0.15);
+    }
+
+    /* Pastel Light Theme Utilities */
+    .light .glass {
+        @apply backdrop-blur-md bg-white/80 border border-purple-200/50 shadow-lg shadow-purple-100/50;
+    }
+
+    .light .glow-text {
+        text-shadow: 0 2px 8px rgba(219, 112, 147, 0.3);
+    }
+
+    .light .glow-box {
+        box-shadow: 0 4px 20px rgba(216, 191, 216, 0.25);
+    }
+
+    /* Theme-aware card */
+    .theme-card {
+        @apply bg-slate-900/90 border-slate-700/50 text-slate-100 backdrop-blur-sm;
+    }
+
+    .light .theme-card {
+        @apply bg-white/90 border-purple-200/60 text-slate-800 shadow-lg shadow-purple-100/40 backdrop-blur-sm;
+    }
+
+    /* Theme-aware text */
+    .theme-text-primary {
+        @apply text-slate-100;
+    }
+
+    .light .theme-text-primary {
+        @apply text-slate-800;
+    }
+
+    .theme-text-secondary {
+        @apply text-slate-400;
+    }
+
+    .light .theme-text-secondary {
+        @apply text-slate-500;
+    }
+
+    /* Theme-aware accent */
+    .theme-accent {
+        @apply text-aws-orange;
+    }
+
+    .light .theme-accent {
+        @apply text-pink-500;
+    }
+
+    .theme-accent-bg {
+        @apply bg-aws-orange;
+    }
+
+    .light .theme-accent-bg {
+        @apply bg-gradient-to-r from-pink-400 to-rose-400;
+    }
+
+    /* Theme-aware borders */
+    .theme-border {
+        @apply border-slate-700/50;
+    }
+
+    .light .theme-border {
+        @apply border-purple-200/60;
+    }
+
+    /* Pastel section backgrounds */
+    .light-section-bg {
+        @apply bg-transparent;
+    }
+
+    .light .light-section-bg {
+        @apply bg-gradient-to-br from-purple-50/50 to-pink-50/50;
+    }
+}
